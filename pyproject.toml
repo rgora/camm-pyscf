@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "camm-pyscf"
+version = "0.1.0"
+description = "Cumulative atomic multipole moments (CAMM) and transition CAMM for PySCF densities"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Robert W. Góra", email = "robert.gora@pwr.edu.pl"}]
+requires-python = ">=3.9"
+dependencies = ["pyscf>=2.6", "numpy", "sympy"]
+keywords = ["CAMM", "atomic multipoles", "electrostatics", "PySCF", "TDDFT", "X2C", "quantum chemistry"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Topic :: Scientific/Engineering :: Chemistry",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/rgora/camm-pyscf"
+
+[tool.setuptools]
+packages = ["camm_pyscf"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

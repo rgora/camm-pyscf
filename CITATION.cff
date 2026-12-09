@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, together with the original CAMM papers."
+title: "camm-pyscf: cumulative atomic multipole moments for PySCF densities"
+version: 0.1.0
+date-released: 2026-12-09
+license: Apache-2.0
+repository-code: "https://github.com/rgora/camm-pyscf"
+authors:
+  - family-names: "Góra"
+    given-names: "Robert W."
+    affiliation: "Wrocław University of Science and Technology"
+references:
+  - type: article
+    authors:
+      - family-names: Sokalski
+        given-names: W. Andrzej
+      - family-names: Poirier
+        given-names: R. A.
+    title: "Cumulative atomic multipole representation of the molecular charge distribution and its basis set dependence"
+    journal: "Chemical Physics Letters"
+    volume: 98
+    start: 86
+    year: 1983
+    doi: "10.1016/0009-2614(83)80208-5"
+  - type: article
+    authors:
+      - family-names: Sokalski
+        given-names: W. A.
+      - family-names: Sawaryn
+        given-names: A.
+    title: "Correlated molecular and cumulative atomic multipole moments"
+    journal: "The Journal of Chemical Physics"
+    volume: 87
+    start: 526
+    year: 1987
+    doi: "10.1063/1.453600"

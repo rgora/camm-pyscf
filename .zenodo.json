@@ -1,0 +1,14 @@
+{
+  "title": "camm-pyscf: cumulative atomic multipole moments for PySCF densities",
+  "upload_type": "software",
+  "description": "Cumulative atomic multipole moments (CAMM) and transition CAMM for PySCF densities: ground and excited states (TDDFT/TDA, relaxed and unrelaxed), spin-free X2C and two-component relativistic densities, picture-change-corrected moments, exact electrostatic energies and potentials.",
+  "creators": [
+    {"name": "Góra, Robert W.", "affiliation": "Wrocław University of Science and Technology"}
+  ],
+  "license": "Apache-2.0",
+  "keywords": ["CAMM", "atomic multipoles", "electrostatics", "PySCF", "TDDFT", "X2C"],
+  "related_identifiers": [
+    {"identifier": "10.1016/0009-2614(83)80208-5", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.1063/1.453600", "relation": "references", "scheme": "doi"}
+  ]
+}
