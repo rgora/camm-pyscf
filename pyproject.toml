@@ -8,7 +8,10 @@ version = "0.1.0"
 description = "Cumulative atomic multipole moments (CAMM) and transition CAMM for PySCF densities"
 readme = "README.md"
 license = {text = "Apache-2.0"}
-authors = [{name = "Robert W. Góra", email = "robert.gora@pwr.edu.pl"}]
+authors = [
+  {name = "Robert W. Góra", email = "robert.gora@pwr.edu.pl"},
+  {name = "Bartosz Błasiak"},
+]
 requires-python = ">=3.9"
 dependencies = ["pyscf>=2.6", "numpy", "sympy"]
 keywords = ["CAMM", "atomic multipoles", "electrostatics", "PySCF", "TDDFT", "X2C", "quantum chemistry"]

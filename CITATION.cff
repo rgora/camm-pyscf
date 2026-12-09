@@ -9,6 +9,9 @@ authors:
   - family-names: "Góra"
     given-names: "Robert W."
     affiliation: "Wrocław University of Science and Technology"
+  - family-names: "Błasiak"
+    given-names: "Bartosz"
+    affiliation: "Wrocław University of Science and Technology"
 references:
   - type: article
     authors:
