@@ -4,7 +4,7 @@
   "description": "Cumulative atomic multipole moments (CAMM) and transition CAMM for PySCF densities: ground and excited states (TDDFT/TDA, relaxed and unrelaxed), spin-free X2C and two-component relativistic densities, picture-change-corrected moments, exact electrostatic energies and potentials.",
   "creators": [
     {"name": "Góra, Robert W.", "affiliation": "Wrocław University of Science and Technology", "orcid": "0000-0003-0253-4295"},
-    {"name": "Błasiak, Bartosz", "affiliation": "Wrocław University of Science and Technology", "orcid": "0000-0003-1968-3465"}
+    {"name": "Błasiak, Bartosz", "affiliation": "Institut für Physikalische und Theoretische Chemie, Goethe-Universität Frankfurt am Main", "orcid": "0000-0003-1968-3465"}
   ],
   "license": "Apache-2.0",
   "keywords": ["CAMM", "atomic multipoles", "electrostatics", "PySCF", "TDDFT", "X2C"],
