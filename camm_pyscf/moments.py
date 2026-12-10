@@ -57,14 +57,16 @@ def factorial3(n):
 
 
 # ------------------------------------------------------------------------------------------------ CAMM
-def moment_integrals(mol, origin, kmax=KMAX):
-    """AO integrals <r|(x-X)^kx (y-Y)^ky (z-Z)^kz|s> about `origin`, as {rank: array (3^rank, nao, nao)}."""
+def moment_integrals(mol, origin, kmax=KMAX, shls_slice=None):
+    """AO integrals <r|(x-X)^kx (y-Y)^ky (z-Z)^kz|s> about `origin`, as {rank: array (3^rank, nao_r, nao_s)}.
+
+    shls_slice = (i0, i1, j0, j1) restricts the rows and columns to shells i0..i1-1 and j0..j1-1."""
     if kmax > KMAX:
         raise ValueError(f'kmax <= {KMAX} (highest rank of the analytic moment integrals in PySCF)')
     with mol.with_common_orig(origin):
-        ints = {0: mol.intor('int1e_ovlp')[None]}
+        ints = {0: mol.intor('int1e_ovlp', shls_slice=shls_slice)[None]}
         for k in range(1, kmax + 1):
-            ints[k] = mol.intor(_INTOR[k])
+            ints[k] = mol.intor(_INTOR[k], shls_slice=shls_slice)
     return ints
 
 
@@ -95,12 +97,14 @@ def camm(mol, dm, kmax=KMAX, nuclear=True):
     coords = mol.atom_coords()
     M = np.zeros((mol.natm, len(idx)))
     for a in range(mol.natm):
-        p0, p1 = aoslice[a, 2], aoslice[a, 3]           # basis functions centred on atom a
-        ints = moment_integrals(mol, coords[a], kmax)
+        s0, s1, p0, p1 = aoslice[a]                     # shells and basis functions centred on atom a
+        # only the rows r in a are needed, so the integrals are computed for these rows only; the total cost
+        # is then that of one set of moment integrals over the whole basis
+        ints = moment_integrals(mol, coords[a], kmax, shls_slice=(s0, s1, 0, mol.nbas))
         for c, n in enumerate(idx):
             op = ints[sum(n)][tensor_component(n)]
             # rows r in a, all columns s:  -sum_{r in a, s} P_rs <r|O|s>
-            M[a, c] = -np.einsum('rs,rs->', dm[p0:p1], op[p0:p1])
+            M[a, c] = -np.einsum('rs,rs->', dm[p0:p1], op)
     if nuclear:
         M[:, 0] += mol.atom_charges()
     return M, idx

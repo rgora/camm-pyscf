@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-10)
+* `camm` and `cabmm` compute the moment integrals only for the rows (and, for bonds, the columns) of the
+  basis functions of the atom or bond in question (`shls_slice`).  The total integral cost is now that of one
+  set of moment integrals; about 30 times faster for a 32-atom molecule.
+
 ## 0.2.0 (2026-12-10)
 * `DMTP` objects for distributed multipoles: rigid transformations (rotation of the Cartesian moment tensors,
   translation, Kabsch superposition onto a new structure), recentring, molecular moments, potentials,

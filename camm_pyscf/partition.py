@@ -69,15 +69,18 @@ def cabmm(mol, dm, bonds=None, kmax=KMAX, nuclear=True, name=''):
         bonded[a, b] = bonded[b, a] = True
     pair_bonded = bonded[owner[:, None], owner[None, :]]             # (nao, nao): row and column atoms bonded
     coords = mol.atom_coords()
+    sl = mol.aoslice_by_atom()
     M, origins = [], []
-    for a in range(mol.natm):
-        mask = (owner[:, None] == a) & ~pair_bonded
-        M.append(_contract(dm, moment_integrals(mol, coords[a], kmax), idx, mask))
+    for a in range(mol.natm):                           # rows r in a, columns s on a or on non-bonded atoms
+        s0, s1, p0, p1 = sl[a]
+        mask = ~pair_bonded[p0:p1]
+        ints = moment_integrals(mol, coords[a], kmax, shls_slice=(s0, s1, 0, mol.nbas))
+        M.append(_contract(dm[p0:p1], ints, idx, mask))
         origins.append(coords[a])
-    for a, b in bonds:
+    for a, b in bonds:                                  # rows in a, columns in b, and vice versa (symmetric P)
         mid = 0.5 * (coords[a] + coords[b])
-        mask = ((owner[:, None] == a) & (owner[None, :] == b)) | ((owner[:, None] == b) & (owner[None, :] == a))
-        M.append(_contract(dm, moment_integrals(mol, mid, kmax), idx, mask))
+        ints = moment_integrals(mol, mid, kmax, shls_slice=(sl[a, 0], sl[a, 1], sl[b, 0], sl[b, 1]))
+        M.append(2.0 * _contract(dm[sl[a, 2]:sl[a, 3], sl[b, 2]:sl[b, 3]], ints, idx, 1.0))
         origins.append(mid)
     M = np.array(M)
     if nuclear:

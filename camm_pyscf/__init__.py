@@ -29,7 +29,7 @@ from .dmtp import (DMTP, interaction, rigid_scan, rotation_matrix, kabsch, rotat
 from .partition import camm_dmtp, cabmm, find_bonds, lmtp, localized_orbitals
 from .esp import esp_charges, esp_points
 
-__version__ = '0.2.0'
+__version__ = '0.2.1'
 
 # names used by the scripts of the original project (camm_pyscf.py, December 2026)
 _component = tensor_component
