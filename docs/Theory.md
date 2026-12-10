@@ -109,7 +109,8 @@ moments up to rank 4) the CAMM take 0.07 s (A) and 0.08 s (B) with def2-SVP, and
 def2-TZVP.
 
 Other implementations: GAMESS (`$ELMOM IAMM=n`, module `prpamm`) [12](References.md#ref-12) uses (B) with the recursion; the
-OEPDev plugin to Psi4 [13](References.md#ref-13), [14](References.md#ref-14), Coulomb.py and PyMolecule use (B) with explicit translation formulas.
+OEPDev plugin to Psi4 [13](References.md#ref-13), [14](References.md#ref-14), [Coulomb.py (clmb)](https://github.com/globulion/clmb) with [LIBBBG](https://github.com/globulion/libbbg)
+and [PyMolecule](https://bitbucket.org/mmqc/pymolecule) use (B) with explicit translation formulas.
 
 ### Transition and difference densities
 
@@ -220,7 +221,8 @@ about one point gives the molecular moments (`DMTP.molecular_moments`).
 
 ## Traceless moments and the coulomb file format
 
-Files in the format of Coulomb.py and LIBBBG may contain moments in the traceless form of Buckingham [11](References.md#ref-11),
+Files in the format of [Coulomb.py (clmb)](https://github.com/globulion/clmb) and
+[LIBBBG](https://github.com/globulion/libbbg) may contain moments in the traceless form of Buckingham [11](References.md#ref-11),
 
 ```math
 \Theta_{ij}=\tfrac32Q_{ij}-\tfrac12\delta_{ij}Q_{kk},\qquad
@@ -232,7 +234,9 @@ $`\tfrac{8}{35}\Phi`$ are the traceless parts of the primitive moments, and the 
 to the potential outside the charge distribution, `read_clmb` converts them to these equivalent primitive
 moments. Any distributed property stored in this format (CAMM, ChelpG, or solvatochromic parameter sets such
 as SolCAMM, SolCHELPG and SolMMM) is read into the same object and can be placed and coupled with the
-multipoles of an environment; the units of the result are those of the parameters.
+multipoles of an environment; the units of the result are those of the parameters. The solvatochromic
+models themselves (SolCAMM, SolMMM, SolEFP and related) and the vibrational frequency shifts computed from them
+are implemented in [Solvshift (slv)](https://github.com/globulion/slv).
 
 ## Relativistic densities
 
