@@ -104,7 +104,7 @@ differences and does not depend on the choice of the origin.
 The cost of both methods is practically the same. The moment integrals are computed analytically by libcint
 for any origin, and for atom $`a`$ only the rows $`r\in a`$ are needed (`shls_slice`), so that summed over atoms
 every pair $`(r,s)`$ is computed once, as in a single set of integrals for (B). The translation in (B) costs
-$`\mathcal O(N_\mathrm{at}n_\mathrm{comp}^2)`$ operations and is negligible. For C$`_{10}`$H$`_{22}`$ (32 atoms,
+$`\mathcal O(N_\mathrm{at}n_\mathrm{comp}^2)`$ operations and is negligible. For C₁₀H₂₂ (32 atoms,
 moments up to rank 4) the CAMM take 0.07 s (A) and 0.08 s (B) with def2-SVP, and 0.17 s and 0.22 s with
 def2-TZVP.
 
@@ -241,6 +241,6 @@ part $`(DO+OD)/2`$ of the product of the spinor density matrix and the moment op
 the atoms in the Mulliken way, so that the moments are real and sum to the molecular moments. Strictly, property operators for X2C densities should be transformed like the Hamiltonian
 (picture change) [15](References.md#ref-15); `camm_picture_change` and `potential_picture_change` do this for sfX2C. For I, At, Pt
 and Au the corrections to the charges, dipoles and traceless quadrupoles are below $`10^{-5}`$ a.u. and those
-to the potential outside the molecule below $`10^{-3}`$ kcal mol$`^{-1}`$ $`e^{-1}`$, so the plain CAMM are
+to the potential outside the molecule below $`10^{-3}`$ kcal mol⁻¹ e⁻¹, so the plain CAMM are
 normally sufficient. The isotropic (trace) parts of the second and fourth moments change slightly more, but
 they do not contribute to the potential outside the molecule.
