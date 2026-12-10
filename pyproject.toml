@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "camm-pyscf"
-version = "0.1.0"
+version = "0.2.0"
 description = "Cumulative atomic multipole moments (CAMM) and transition CAMM for PySCF densities"
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -14,7 +14,7 @@ authors = [
 ]
 requires-python = ">=3.9"
 dependencies = ["pyscf>=2.6", "numpy", "sympy"]
-keywords = ["CAMM", "atomic multipoles", "electrostatics", "PySCF", "TDDFT", "X2C", "quantum chemistry"]
+keywords = ["CAMM", "CABMM", "LMTP", "ESP charges", "TrESP", "atomic multipoles", "electrostatics", "PySCF", "TDDFT", "X2C", "quantum chemistry"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "License :: OSI Approved :: Apache Software License",

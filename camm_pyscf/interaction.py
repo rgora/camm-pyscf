@@ -83,10 +83,13 @@ def multipole_potential(coords, M, idx, points, lmax=None):
     return out
 
 
-def electrostatic_potential(mol, dm, points):
-    """Exact electrostatic potential (nuclei + electrons) of a molecule at `points` (bohr)."""
+def electrostatic_potential(mol, dm, points, nuclear=True):
+    """Exact electrostatic potential of a molecule at `points` (bohr): nuclei + electrons, or with
+    nuclear=False only the density dm (e.g. a transition density)."""
     points = np.atleast_2d(points)
     rho_part = -np.einsum('gij,ij->g', mol.intor('int1e_grids', grids=points), dm)
+    if not nuclear:
+        return rho_part
     r, z = mol.atom_coords(), mol.atom_charges()
     nuc = np.sum(z[None] / np.linalg.norm(points[:, None] - r[None], axis=2), axis=1)
     return nuc + rho_part
