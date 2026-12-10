@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+* Documentation: `docs/Theory.md` (definitions and formulas of all models) and `docs/References.md`.
+
 ## 0.2.1 (2026-12-10)
 * `camm` and `cabmm` compute the moment integrals only for the rows (and, for bonds, the columns) of the
   basis functions of the atom or bond in question (`shls_slice`).  The total integral cost is now that of one

@@ -11,6 +11,13 @@ Mulliken way and expand each atomic contribution about its own nucleus. The resu
 the molecular moments exactly and give a compact atom-centred model of the electrostatic potential and of the
 electrostatic interaction energy.
 
+## Documentation
+
+- [Theory](docs/Theory.md): CAMM (moments about the nuclei and the equivalent additive-moment recursion),
+  multipole interaction energies and couplings, CABMM, LMTP, ESP/TrESP charges, rigid transformations,
+  traceless moments and relativistic densities.
+- [References](docs/References.md): citation of the software and of the method papers.
+
 ## Features
 
 | function | purpose |
