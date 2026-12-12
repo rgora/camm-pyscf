@@ -16,6 +16,8 @@ electrostatic interaction energy.
 - [Theory](docs/Theory.md): CAMM (moments about the nuclei and the equivalent additive-moment recursion),
   multipole interaction energies and couplings, CABMM, LMTP, ESP/TrESP charges, rigid transformations,
   traceless moments and relativistic densities.
+- [Molecular multipoles and CAMM](https://rgora.github.io/camm/) — an interactive tutorial comparing
+  the one-centre expansion, CAMM and Stone DMA with the electrostatic potential of water computed in PySCF.
 - [References](docs/References.md): citation of the software and of the method papers.
 
 ## Features
